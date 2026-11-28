@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="ATLAS — منصة مذاكرة ذكية">
+  <title>ATLAS — Study Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs" type="module"></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="blob blob-a"></div><div class="blob blob-b"></div>
+    <div class="blob blob-c"></div><div class="blob blob-d"></div>
+    <div class="noise"></div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <a class="brand" href="#" aria-label="ATLAS Home">
+        <span class="brand-mark">A</span><span><b>ATLAS</b><small>STUDY INTELLIGENCE</small></span>
+      </a>
+      <div class="profile-mini">
+        <div class="avatar" id="avatarInitial">A</div>
+        <div><strong id="sideName">طالب ATLAS</strong><small id="sideYear">الصف الدراسي</small></div>
+      </div>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span data-i18n="dashboard">الرئيسية</span></button>
+        <button class="nav-item" data-page="analyzer"><span class="nav-icon">▤</span><span data-i18n="analyzer">مختبر الكتب</span></button>
+        <button class="nav-item" data-page="studio"><span class="nav-icon">✧</span><span data-i18n="studio">استوديو المذاكرة</span></button>
+        <button class="nav-item" data-page="schedule"><span class="nav-icon">▦</span><span data-i18n="schedule">جدول الدراسة</span></button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span data-i18n="settings">الإعدادات</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="theme-label" data-i18n="theme">لون الخلفية</div>
+        <div class="theme-switcher" aria-label="اختيار الثيم">
+          <button class="theme-dot gold selected" data-theme="gold" title="Royal Gold"></button>
+          <button class="theme-dot crimson" data-theme="crimson" title="Deep Crimson"></button>
+          <button class="theme-dot navy" data-theme="navy" title="Deep Navy"></button>
+          <button class="theme-dot emerald" data-theme="emerald" title="Deep Emerald"></button>
+          <button class="theme-dot rose" data-theme="rose" title="Soft Rose"></button>
+        </div>
+        <div class="sidebar-foot">ATLAS <span>•</span> VERSION 1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="eyebrow" id="todayLabel">YOUR LEARNING SPACE</div><h1 id="pageTitle">الرئيسية</h1></div>
+        <div class="top-actions">
+          <button class="icon-btn glass" id="notifyBtn" title="الإشعارات">♧</button>
+          <button class="icon-btn glass" id="langBtn" title="Change language">EN</button>
+          <div class="top-avatar" id="topAvatar">A</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="hero glass">
+          <div class="hero-copy">
+            <div class="eyebrow">WELCOME TO YOUR NEXT LEVEL</div>
+            <h2><span data-i18n="hello">أهلاً،</span> <span id="welcomeName">طالب ATLAS</span> <span class="wave">✦</span></h2>
+            <p id="welcomeMeta">رحلتك نحو التفوق تبدأ بخطوة صغيرة اليوم.</p>
+            <button class="primary-glass" data-go="analyzer"><span data-i18n="startAnalyze">ابدأ تحليل كتاب</span><span>↗</span></button>
+          </div>
+          <div class="progress-orb">
+            <svg viewBox="0 0 160 160" role="img" aria-label="نسبة الإنجاز">
+              <circle class="ring-track" cx="80" cy="80" r="67"></circle>
+              <circle class="ring-value" id="progressRing" cx="80" cy="80" r="67"></circle>
+            </svg>
+            <div class="ring-center"><strong id="overallProgress">0%</strong><small data-i18n="overall">الإنجاز العام</small></div>
+          </div>
+          <div class="hero-glow"></div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">YOUR PERFORMANCE</div><h3 data-i18n="stats">نظرة على أدائك</h3></div><span class="live-pill"><i></i><span data-i18n="savedLive">حفظ تلقائي</span></span></div>
+        <div class="stats-grid">
+          <article class="stat-card glass"><div class="stat-icon">▤</div><small data-i18n="books">الكتب المحللة</small><strong id="statBooks">0</strong><span data-i18n="booksHint">ملفات تمت معالجتها</span></article>
+          <article class="stat-card glass"><div class="stat-icon">◷</div><small data-i18n="hours">ساعات المذاكرة</small><strong id="statHours">0</strong><span data-i18n="hoursHint">وقت مذاكرة مسجل</span></article>
+          <article class="stat-card glass"><div class="stat-icon">✓</div><small data-i18n="lessons">الدروس المكتملة</small><strong id="statLessons">0</strong><span data-i18n="lessonsHint">إنجازاتك التعليمية</span></article>
+          <article class="stat-card glass"><div class="stat-icon">♛</div><small data-i18n="rank">رتبتك الحالية</small><strong class="rank-value" id="statRank">مبتدئ</strong><span data-i18n="rankHint">استمر في التقدم</span></article>
+        </div>
+        <div class="dashboard-bottom">
+          <article class="glass panel-card">
+            <div class="panel-head"><div><div class="eyebrow">QUICK ACCESS</div><h3 data-i18n="quickActions">اختصارات سريعة</h3></div></div>
+            <div class="quick-grid">
+              <button class="quick-action" data-go="analyzer"><span>▤</span><b data-i18n="analyzeBook">تحليل كتاب</b><small data-i18n="analyzeBookSub">استخرج المعرفة من PDF</small></button>
+              <button class="quick-action" data-go="studio"><span>✧</span><b data-i18n="openStudio">افتح الاستوديو</b><small data-i18n="openStudioSub">ملخصات وخرائط واختبارات</small></button>
+              <button class="quick-action" data-go="schedule"><span>▦</span><b data-i18n="organizeTime">نظّم وقتك</b><small data-i18n="organizeTimeSub">خطط أسبوعك الدراسي</small></button>
+            </div>
+          </article>
+          <article class="glass panel-card">
+            <div class="eyebrow">STUDY SNAPSHOT</div><h3 data-i18n="recentWork">آخر نشاط</h3>
+            <div id="recentActivity" class="empty-state">لا يوجد نشاط بعد. ابدأ بتحليل أول كتاب لك.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-analyzer">
+        <div class="section-intro"><div class="eyebrow">PDF INTELLIGENCE LAB</div><h2 data-i18n="analyzerTitle">حوّل صفحات كتابك إلى معرفة</h2><p data-i18n="analyzerDesc">ارفع ملف PDF وسيتم استخراج النص داخل جهازك، دون رفعه إلى خادم.</p></div>
+        <div class="glass analyzer-card">
+          <label class="dropzone" id="dropzone" for="pdfInput">
+            <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
+            <span class="upload-symbol">⇧</span><strong data-i18n="dropTitle">اسحب ملف PDF هنا</strong><span data-i18n="dropSub">أو اضغط لاختيار ملف من جهازك</span>
+            <small>PDF • MAX 500 MB • CLIENT-SIDE</small>
+          </label>
+          <div class="file-row hidden" id="fileRow"><div class="file-icon">PDF</div><div class="file-info"><strong id="fileName">—</strong><small id="fileMeta">—</small></div><button class="text-btn" id="removeFile" data-i18n="remove">إزالة</button></div>
+          <div class="range-row">
+            <label><span data-i18n="fromPage">من صفحة</span><input type="number" id="pageFrom" min="1" value="1"></label>
+            <label><span data-i18n="toPage">إلى صفحة</span><input type="number" id="pageTo" min="1" value="20"></label>
+            <button class="primary-glass" id="analyzeBtn" disabled data-i18n="analyzeNow">حلّل الملف</button>
+          </div>
+          <div class="progress-wrap hidden" id="pdfProgressWrap"><div class="progress-meta"><span id="pdfStatus">جارٍ تجهيز الملف...</span><b id="pdfPercent">0%</b></div><div class="progress-track"><i id="pdfProgress"></i></div></div>
+          <p class="hint" data-i18n="pdfHint">تنبيه: قد تستغرق الملفات الكبيرة وقتًا أطول، ويعتمد الأداء على إمكانيات جهازك. يفضّل تحليل نطاق صفحات محدد.</p>
+        </div>
+        <div class="glass panel-card extracted-panel"><div class="panel-head"><div><div class="eyebrow">EXTRACTED CONTENT</div><h3 data-i18n="extractedText">النص المستخرج</h3></div><span class="count-chip" id="charCount">0 chars</span></div><textarea id="extractedText" placeholder="سيظهر النص المستخرج هنا..." spellcheck="false"></textarea><div class="extract-actions"><button class="secondary-glass" id="sendToStudio" disabled data-i18n="generateStudy">أنشئ مادة للمذاكرة</button><button class="text-btn" id="clearText" data-i18n="clear">مسح النص</button></div></div>
+      </section>
+
+      <section class="page" id="page-studio">
+        <div class="section-intro"><div class="eyebrow">STUDY STUDIO</div><h2 data-i18n="studioTitle">مساحة الفهم العميق</h2><p data-i18n="studioDesc">ملخصات منظمة، مفاهيم أساسية، خريطة ذهنية واختبار تفاعلي.</p></div>
+        <div class="glass studio-source"><div><strong data-i18n="sourceText">مصدر المذاكرة</strong><small id="studioSourceLabel">لم يتم إدخال محتوى بعد</small></div><button class="secondary-glass" data-go="analyzer" data-i18n="changeSource">اختيار محتوى</button></div>
+        <div class="study-progress glass"><div class="study-progress-head"><div><b data-i18n="studyProgress">تقدم المذاكرة</b><small data-i18n="readExplore">اقرأ الملخص واستكشف الخريطة</small></div><strong id="studyPercent">0%</strong></div><div class="progress-track"><i id="studyProgressBar"></i></div><div class="study-checks"><label><input type="checkbox" id="readSummary"> <span data-i18n="readSummary">قرأت الملخص</span></label><label><input type="checkbox" id="exploreMap"> <span data-i18n="exploreMap">استكشفت الخريطة</span></label><label><input type="checkbox" id="reviewPoints"> <span data-i18n="reviewPoints">راجعت أهم النقاط</span></label></div></div>
+        <div class="studio-grid">
+          <article class="glass panel-card"><div class="panel-head"><div><div class="eyebrow">SMART SUMMARY</div><h3 data-i18n="summary">الملخص المركز</h3></div><span class="panel-symbol">✧</span></div><div id="summaryContent" class="content-block muted">أدخل نصًا من مختبر الكتب ثم اضغط «أنشئ مادة للمذاكرة».</div></article>
+          <article class="glass panel-card"><div class="panel-head"><div><div class="eyebrow">KEY CONCEPTS</div><h3 data-i18n="keyPoints">أهم النقاط والمفاهيم</h3></div><span class="panel-symbol">⌁</span></div><ul id="keyPointsContent" class="key-list"><li class="muted">ستظهر المفاهيم الأساسية هنا.</li></ul></article>
+          <article class="glass panel-card mindmap-card"><div class="panel-head"><div><div class="eyebrow">KNOWLEDGE STRUCTURE</div><h3 data-i18n="mindMap">الخريطة الذهنية</h3></div><span class="panel-symbol">◎</span></div><div id="mindMap" class="mindmap"><div class="muted">ستظهر الخريطة الذهنية هنا.</div></div></article>
+          <article class="glass panel-card"><div class="panel-head"><div><div class="eyebrow">PREDICTED QUESTIONS</div><h3 data-i18n="expectedQuestions">أسئلة متوقعة وإجاباتها</h3></div></div><div id="expectedQuestions" class="questions-list muted">سيتم إنشاء أسئلة من محتوى النص.</div></article>
+        </div>
+        <div class="quiz-launch glass"><div><div class="eyebrow">ATLAS CHALLENGE</div><h3 data-i18n="quizTitle">هل أنت مستعد للاختبار؟</h3><p data-i18n="quizDesc">أكمل خطوات المذاكرة الثلاث لفتح التحدي.</p></div><div class="quiz-lock" id="quizLock">🔒 <span data-i18n="locked">مغلق — أكمل 100%</span></div><button class="primary-glass" id="startQuiz" disabled data-i18n="startQuiz">ابدأ الاختبار</button></div>
+        <div class="glass quiz-panel hidden" id="quizPanel"><div class="quiz-top"><span id="quizQuestionNo">السؤال 1</span><span class="hearts" id="quizHearts">♥ ♥ ♥</span><span class="timer" id="quizTimer">20</span></div><div class="quiz-track"><i id="quizBar"></i></div><h3 id="quizQuestion">السؤال</h3><div id="quizAnswers" class="answer-grid"></div><div id="quizFeedback" class="quiz-feedback"></div><button class="primary-glass hidden" id="nextQuestion">التالي</button></div>
+      </section>
+
+      <section class="page" id="page-schedule">
+        <div class="section-intro"><div class="eyebrow">WEEKLY PLANNER</div><h2 data-i18n="scheduleTitle">خطتك الدراسية</h2><p data-i18n="scheduleDesc">رتّب حصصك، تابع إنجازك، واصنع إيقاعًا ثابتًا للمذاكرة.</p></div>
+        <div class="schedule-layout">
+          <div class="glass panel-card add-session"><div class="eyebrow">NEW STUDY SESSION</div><h3 data-i18n="addSession">أضف حصة مذاكرة</h3>
+            <form id="sessionForm">
+              <label data-i18n="subject">المادة<select id="subjectSelect" required></select></label>
+              <label data-i18n="sessionTitle">عنوان الحصة<input id="sessionTitle" required maxlength="70" placeholder="مثال: مراجعة الفصل الأول"></label>
+              <div class="form-two"><label data-i18n="day">اليوم<select id="daySelect"></select></label><label data-i18n="time">الوقت<input id="timeSelect" type="time" value="17:00" required></label></div>
+              <label data-i18n="duration">المدة (دقيقة)<input id="durationSelect" type="number" min="15" max="360" step="15" value="60" required></label>
+              <button class="primary-glass full-btn" type="submit" data-i18n="saveSession">حفظ الحصة</button>
+            </form>
+          </div>
+          <div class="glass panel-card week-panel"><div class="panel-head"><div><div class="eyebrow">YOUR WEEK</div><h3 data-i18n="weeklySchedule">الجدول الأسبوعي</h3></div><span class="count-chip" id="sessionCount">0 جلسات</span></div><div id="weekList" class="week-list"></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="section-intro"><div class="eyebrow">PERSONAL CONTROL CENTER</div><h2 data-i18n="settingsTitle">إعدادات تجربتك</h2><p data-i18n="settingsDesc">خصص ATLAS ليناسب رحلتك الدراسية.</p></div>
+        <div class="settings-grid">
+          <article class="glass panel-card"><div class="eyebrow">STUDENT PROFILE</div><h3 data-i18n="profile">الملف الشخصي</h3>
+            <form id="profileForm"><label data-i18n="studentName">اسم الطالب<input id="studentName" maxlength="40" placeholder="اسمك"></label><label data-i18n="schoolYear">السنة الدراسية<select id="schoolYear"><option value="الصف الأول الثانوي">الصف الأول الثانوي</option><option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option><option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option><option value="أخرى">أخرى</option></select></label><label data-i18n="track">الشعبة<select id="track"><option value="عام">عام</option><option value="أزهر - علمي">أزهر - علمي</option><option value="أزهر - أدبي">أزهر - أدبي</option></select></label><button class="primary-glass full-btn" type="submit" data-i18n="saveChanges">حفظ التغييرات</button></form>
+          </article>
+          <article class="glass panel-card"><div class="eyebrow">PREFERENCES</div><h3 data-i18n="preferences">التفضيلات</h3><div class="setting-line"><div><b data-i18n="language">لغة الواجهة</b><small data-i18n="languageHint">تبديل كامل بين العربية والإنجليزية</small></div><button class="secondary-glass" id="settingsLang">العربية / English</button></div><div class="setting-line"><div><b data-i18n="notifications">الإشعارات</b><small data-i18n="notificationsHint">تذكير بمواعيد جلسات المذاكرة</small></div><label class="toggle"><input type="checkbox" id="notificationsToggle"><span></span></label></div><p class="hint" data-i18n="notificationNote">تعمل تنبيهات المتصفح حسب دعم المتصفح وصلاحيات الإشعارات. أبقِ الموقع مفتوحًا للتنبيهات الداخلية.</p></article>
+          <article class="glass panel-card ai-vault-card"><div class="eyebrow">RESTRICTED ACCESS</div><h3 data-i18n="aiCore">نواة الذكاء الاصطناعي (AI Core)</h3><p data-i18n="vaultDesc">بوابة منفصلة لإعدادات الاتصال والتحليل الذكي.</p><div id="vaultLocked"><label data-i18n="vaultPassword">كلمة مرور البوابة<input type="password" id="vaultPassword" autocomplete="current-password" placeholder="••••••••"></label><button class="primary-glass full-btn" id="unlockVault" data-i18n="unlock">فتح البوابة</button><small class="hint">الافتراضي: ATLAS2026</small></div><div id="vaultContent" class="hidden"><label data-i18n="geminiKey">مفتاح Gemini API<input type="password" id="geminiKey" autocomplete="off" placeholder="AIza..."></label><div class="setting-line"><small data-i18n="keyStorage">يتم حفظ المفتاح محليًا بعد تشفيره بكلمة مرور البوابة.</small><button class="secondary-glass" id="saveGeminiKey" data-i18n="saveKey">حفظ المفتاح</button></div><label data-i18n="changeVaultPass">تغيير كلمة مرور البوابة<input type="password" id="newVaultPassword" minlength="8" placeholder="8 أحرف على الأقل"></label><button class="secondary-glass full-btn" id="changeVaultPassword" data-i18n="changePassword">تغيير كلمة المرور</button><button class="text-btn" id="lockVault" data-i18n="lock">قفل البوابة</button><p class="hint" data-i18n="securityNote">تنبيه: أي سر داخل تطبيق Static يمكن الوصول إليه من صاحب الجهاز عبر أدوات المطور؛ التشفير هنا يقلل انكشاف المفتاح في التخزين ولا يوفر حماية ضد مستخدم محلي متقدم.</p></div></article>
+          <article class="glass panel-card"><div class="eyebrow">LOCAL DATA</div><h3 data-i18n="dataManagement">إدارة البيانات</h3><p class="hint" data-i18n="dataHint">كل بياناتك الدراسية محفوظة في هذا المتصفح فقط.</p><button class="secondary-glass full-btn" id="exportData" data-i18n="exportData">تصدير نسخة احتياطية</button><button class="text-btn danger-text" id="resetData" data-i18n="resetData">مسح بيانات ATLAS</button></article>
+        </div>
+      </section>
+
+      <footer class="app-footer">ATLAS <span>—</span> Built for focused learning <span>✦</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast glass" role="status" aria-live="polite"></div>
+  <div id="celebration" class="celebration hidden"><div class="celebration-card glass"><div class="celebration-icon">✦</div><div class="eyebrow">ATLAS ACHIEVEMENT</div><h2 id="resultTitle">أحسنت!</h2><p id="resultText"></p><button class="primary-glass" id="closeCelebration">متابعة</button></div></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
